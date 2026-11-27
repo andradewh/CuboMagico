@@ -40,7 +40,7 @@ $is_superuser = $usuario_logado ? (int)($_SESSION['usuario']['superuser'] ?? 0) 
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="alunosDropdown" role="button" data-toggle="dropdown"
                    aria-haspopup="true" aria-expanded="false">
-                   <i class="fa-solid fa-user-graduate"></i> Competidores
+                   <i class="fa-solid fa-user"></i> Competidores
                 </a>
                 <div class="dropdown-menu" aria-labelledby="alunosDropdown">
                     <?php if ($is_superuser): ?>
@@ -95,7 +95,7 @@ $is_superuser = $usuario_logado ? (int)($_SESSION['usuario']['superuser'] ?? 0) 
                 <div class="dropdown-menu" aria-labelledby="administracaoDropdown">
                     <a class="dropdown-item" href="cadastro_usuarios.php"><i class="fa-solid fa-user-shield"></i> Usuários</a>
                     <a class="dropdown-item" href="cadastro_eventos.php"><i class="fa-solid fa-calendar-days"></i> Eventos</a>
-                    <a class="dropdown-item" href="impressao_sumulas.php"><i class="fa-solid fa-calendar-days"></i> Impressão Súmulas</a>
+                    <a class="dropdown-item" href="impressao_sumulas.php"><i class="fa-solid fa-print   "></i> Impressão Súmulas</a>
                 </div>
             </li>
         </ul>
