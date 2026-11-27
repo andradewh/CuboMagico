@@ -253,7 +253,7 @@ foreach ($vinculos as $v) {
                         e.preventDefault();
                     }
                 } else if (camposEmBranco === totalInputs) {
-                    const prosseguir = confirm('Atenção: Todos os solvers deste aluno estão em branco. Deseja continuar?');
+                    const prosseguir = confirm('Atenção: Todos as resoluções deste aluno estão em branco. Deseja continuar?');
                     if (!prosseguir) {
                         e.preventDefault();
                     }
@@ -360,7 +360,7 @@ foreach ($vinculos as $v) {
                     echo '<tr>';
                     echo '<th>Aluno</th>';
                     for ($i = 1; $i <= 5; $i++) {
-                        echo '<th>Solver ' . $i . '</th>';
+                        echo '<th>Resolução ' . $i . '</th>';
                     }
                     echo '</tr>';
                     echo '</thead>';

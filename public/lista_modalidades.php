@@ -14,7 +14,7 @@ if (isset($_SESSION['usuario'])) {
     exit;
 }
 
-// FUNÇÃO AUXILIAR PARA O ÍCONE (Você precisará garantir que esta função exista no seu código ou a defina aqui)
+// FUNÇÃO AUXILIAR PARA O ÍCONE 
 function get_modalidade_icon_suffix($modalidade_nome) {
     switch ($modalidade_nome) {
         case 'Cubo 3x3': return 'event-333';

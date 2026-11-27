@@ -1,38 +1,37 @@
 <?php
 session_start();
-// Inclua o arquivo de conexão com o banco de dados
 require_once '../includes/db_connection.php';
 require_once '../includes/funcs.php';
 
-if (isset($_SESSION['usuario'])) {
-    // O usuário está autenticado
-    $nomeUsuario = obterNomeDoBancoDeDados($_SESSION['usuario']);
-} else {
-    // O usuário não está autenticado, redirecione para a página de login
+if (!isset($_SESSION['usuario']) || !is_array($_SESSION['usuario'])) {
     header('Location: login.php');
     exit;
 }
 
-if ($_SERVER['REQUEST_METHOD']==='POST'){
-    IF(isset($_POST['id'])){
-        $id = $_POST['id'];
+// Exige permissão de Superuser
+if ((int)($_SESSION['usuario']['superuser'] ?? 0) !== 1) {
+    http_response_code(403);
+    exit('Acesso negado: apenas administradores podem excluir usuários.');
+}
 
-        if (deletaUsuario($id)){
-            header('Location: cadastro_usuarios.php');
-            exit;
-        }
-        else{
-            header('Location: cadastro_usuarios.php?erro=1');
-            exit;
-        }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
+    $id              = (int)$_POST['id'];
+    $idUsuarioLogado = (int)($_SESSION['usuario']['id'] ?? 0);
+
+    // Impede auto-exclusão
+    if ($id <= 0 || $id === $idUsuarioLogado) {
+        header('Location: cadastro_usuarios.php?erro=operacao_invalida');
+        exit;
     }
-    else{
-        header('Location: cadastro_usuarios.php?erro=2');
+
+    if (deletaUsuario($id)) {
+        header('Location: cadastro_usuarios.php?sucesso=apagado');
+        exit;
+    } else {
+        header('Location: cadastro_usuarios.php?erro=1');
         exit;
     }
 }
-else {
-    header('Location: cadastro_usuarios.php?erro=3');
-    exit;
-}
-?>
+
+header('Location: cadastro_usuarios.php?erro=3');
+exit;

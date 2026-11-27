@@ -1,5 +1,14 @@
 <?php
 // ARQUIVO: processa_cadastro_eventos.php
+session_start();
+if (isset($_SESSION['usuario'])) {
+    // O usuário está autenticado
+    $nomeUsuario = obterNomeDoBancoDeDados($_SESSION['usuario']);
+} else {
+    // O usuário não está autenticado, redirecione para a página de login
+    header('Location: login.php');
+    exit;
+}
 
 session_start();
 

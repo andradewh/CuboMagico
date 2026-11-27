@@ -103,7 +103,7 @@ CREATE TABLE `usuarios` (
     `nome` varchar(255) NOT NULL,
     `email` varchar(255) NOT NULL,
     `senha` varchar(255) NOT NULL,
-    `superuser` TINYINT DEFAULT 0 NOT NULL
+    `superuser` TINYINT DEFAULT 0 NOT NULL,
     PRIMARY KEY (`id`),
     UNIQUE KEY `email` (`email`)
  ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4;
@@ -236,3 +236,9 @@ ADD COLUMN id_evento INT NULL,
 ADD CONSTRAINT fk_usuarios_eventos
     FOREIGN KEY (id_evento)
     REFERENCES eventos(id);
+
+-- Adiciona a coluna de banner na tabela eventos (se ainda não existir)
+ALTER TABLE eventos ADD COLUMN IF NOT EXISTS banner VARCHAR(255) NULL;
+
+-- Adiciona a coluna de auditoria de usuário na tabela de tempos (se ainda não existir)
+ALTER TABLE alunomodalidadesolver ADD COLUMN IF NOT EXISTS usuario_id INT(11) NULL;

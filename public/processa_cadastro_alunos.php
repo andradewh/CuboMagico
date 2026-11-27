@@ -1,5 +1,16 @@
 <?php
+
+session_start();
 // ARQUIVO: processa_cadastro_alunos.php
+
+if (isset($_SESSION['usuario'])) {
+    // O usuário está autenticado
+    $nomeUsuario = obterNomeDoBancoDeDados($_SESSION['usuario']);
+} else {
+    // O usuário não está autenticado, redirecione para a página de login
+    header('Location: login.php');
+    exit;
+}
 
 // Inclua o arquivo de conexão com o banco de dados
 require_once '../includes/db_connection.php';

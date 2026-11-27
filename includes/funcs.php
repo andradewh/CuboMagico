@@ -8,20 +8,22 @@ require 'db_connection.php'; // Mantendo a estrutura original
 // FUNÇÕES DE BUSCA DE DADOS (Consolidado e Otimizado)
 // ==========================================================
 
-function obterNomeDoBancoDeDados($usuario_id) {
-    global $pdo; 
-    $query = "SELECT nome FROM usuarios WHERE id = :usuario_id";
+function obterNomeDoBancoDeDados($usuario) {
+    global $pdo;
+    $usuario_id = is_array($usuario) ? (int)($usuario['id'] ?? 0) : (int)$usuario;
+    if ($usuario_id <= 0) {
+        return false;
+    }
+
+    $query = "SELECT nome FROM usuarios WHERE id = :usuario_id LIMIT 1";
     $stmt = $pdo->prepare($query);
     $stmt->bindParam(':usuario_id', $usuario_id, PDO::PARAM_INT);
     $stmt->execute();
     $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($resultado) {
-        return $resultado['nome'];
-    } else {
-        return false;
-    }
+    return $resultado ? $resultado['nome'] : false;
 }
+
 
 function obterModalidades() {
     global $pdo;

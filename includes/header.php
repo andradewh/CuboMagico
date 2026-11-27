@@ -15,7 +15,7 @@ $is_superuser = $usuario_logado ? (int)($_SESSION['usuario']['superuser'] ?? 0) 
 
 <nav class="navbar navbar-expand-lg navbar-wca" style="background-color: #DEDEDE !important; border-bottom: 1px solid #c0c0c0;">
     <a class="navbar-brand" href="../public/index.php">
-        <i class="fa-solid fa-cube me-2"></i> Cubo Mágico Competições
+        <i class="fa-solid fa-cube me-2"></i> Smart Cubing
     </a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
             aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -95,6 +95,7 @@ $is_superuser = $usuario_logado ? (int)($_SESSION['usuario']['superuser'] ?? 0) 
                 <div class="dropdown-menu" aria-labelledby="administracaoDropdown">
                     <a class="dropdown-item" href="cadastro_usuarios.php"><i class="fa-solid fa-user-shield"></i> Usuários</a>
                     <a class="dropdown-item" href="cadastro_eventos.php"><i class="fa-solid fa-calendar-days"></i> Eventos</a>
+                    <a class="dropdown-item" href="impressao_sumulas.php"><i class="fa-solid fa-calendar-days"></i> Impressão Súmulas</a>
                 </div>
             </li>
         </ul>
