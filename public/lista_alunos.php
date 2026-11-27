@@ -68,6 +68,7 @@ if ($idEventoCorrente) {
                             <th scope="col" style="width: 90px;">Idade</th>
                             <th scope="col" style="width: 130px;">Sexo</th>
                             <th scope="col">Escola / Instituição</th>
+                            <th scope="col" style="width: 130px; text-align: center;">Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -79,6 +80,11 @@ if ($idEventoCorrente) {
                                 echo "<td>".$mod_data['idade']."</td>";
                                 echo "<td><span class='badge badge-light border px-2 py-1'>".$mod_data['sexo']."</span></td>";
                                 echo "<td>".htmlspecialchars($mod_data['escola'], ENT_QUOTES, 'UTF-8')."</td>";
+                                echo "<td class='text-center'>
+                                        <a href='impressao_sumulas.php?aluno_id=".$mod_data['id']."' target='_blank' class='btn btn-sm btn-outline-primary' title='Imprimir Súmulas'>
+                                            <i class='fa-solid fa-print'></i> Súmulas
+                                        </a>
+                                      </td>";
                                 echo "</tr>";
                             }
                         ?>

@@ -63,6 +63,11 @@ $isSuperuser = $userData['superuser'] ?? 0;
 
 include '../includes/layout_top.php';
 include '../includes/header.php';
+    
+// ======================================================
+// CAPTURA DE FILTRO POR ALUNO (SE HOUVER)
+// ======================================================
+$alunoFiltroId = isset($_GET['aluno_id']) ? intval($_GET['aluno_id']) : null;
 
 // ======================================================
 // CONSULTA DAS INSCRIÇÕES
@@ -86,8 +91,18 @@ $sql = "
     WHERE m.ativa = 1
 ";
 
+// Parâmetros para o execute
+$params = [];
+
 if ($idEventoCorrente) {
     $sql .= " AND a.id_evento = :id_evento";
+    $params[':id_evento'] = $idEventoCorrente;
+}
+
+// Se foi passado um ID de aluno específico na URL, filtra por ele também
+if ($alunoFiltroId) {
+    $sql .= " AND a.id = :aluno_id";
+    $params[':aluno_id'] = $alunoFiltroId;
 }
 
 $sql .= "
@@ -97,14 +112,7 @@ $sql .= "
 ";
 
 $stmt = $pdo->prepare($sql);
-
-if ($idEventoCorrente) {
-    $stmt->execute([
-        ':id_evento' => $idEventoCorrente
-    ]);
-} else {
-    $stmt->execute();
-}
+$stmt->execute($params);
 
 $inscricoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
