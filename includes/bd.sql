@@ -46,6 +46,22 @@ insert into escolas (nome, cidade) values ('Pedro V P de Souza, E-Ei Ef Mod Ed E
 insert into escolas (nome, cidade) values ('Romario Martins, C E-Ef M	Estadual','MARIALVA/PR');
 insert into escolas (nome, cidade) values ('Sao Miguel do Cambui, E M-Ei Ef','MARIALVA/PR');
 
+INSERT IGNORE INTO escolas (nome, cidade) VALUES 
+('COL.E. MARIA GORETTI', 'MARINGÁ/PR'),
+('COL.SALDANHA ROCHA', 'MARIALVA/PR'),
+('COL. SANTOS SEVERINO', 'MARIALVA/PR'),
+('COL. OBJETIVO', 'MARINGÁ/PR'),
+('COL. SANTA ANA', 'SARANDI/PR'),
+('CCIM', 'MARINGÁ/PR'),
+('COL. MAGNUS DOMINI', 'MARINGÁ/PR'),
+('COL. MARISTA', 'MARINGÁ/PR'),
+('COL PASSIONISTA', 'JANDAIA DO SUL/PR'),
+('COL. PARIGOT', 'MARIALVA/PR'),
+('COL. GASTÃO VIDIGAL', 'MARINGÁ/PR'),
+('COL. POL MILITAR', 'MARINGÁ/PR'),
+('COL. DUQUE DE CAIXAS', 'MARINGÁ/PR'),
+('COL. SANTA CRUZ', 'MARINGÁ/PR');
+
 CREATE TABLE `alunos` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `nome` varchar(255) NOT NULL,

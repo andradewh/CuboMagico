@@ -15,7 +15,7 @@ $is_superuser = $usuario_logado ? (int)($_SESSION['usuario']['superuser'] ?? 0) 
 
 <nav class="navbar navbar-expand-lg navbar-wca" style="background-color: #DEDEDE !important; border-bottom: 1px solid #c0c0c0;">
     <a class="navbar-brand" href="../public/index.php">
-        <a class="navbar-brand" href="#">
+        <a class="navbar-brand" href="../public/index.php">
             <!-- Substitua o <i> pela tag <img> ajustando o caminho, largura e altura -->
             <img src="/cubo/CuboMagico/assets/img/cube.png" alt="Ícone" style="width: 24px; height: 24px; object-fit: contain;" class="mr-2"> 
             Smart Cubing

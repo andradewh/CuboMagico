@@ -288,7 +288,16 @@ while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             vertical-align: middle;
         }
         .ranking-table th:nth-child(1), .ranking-table td:nth-child(1) { width: 70px; }
-        .ranking-table th:nth-child(2), .ranking-table td:nth-child(2) { text-align: left; width: 250px; } 
+        
+        /* Ajuste para quebrar a linha do nome do competidor sem estourar o layout */
+        .ranking-table th:nth-child(2), .ranking-table td:nth-child(2) { 
+            text-align: left; 
+            width: 250px; 
+            word-break: break-word;
+            overflow-wrap: break-word;
+            white-space: normal !important;
+        } 
+
         .ranking-table th:nth-child(3), .ranking-table td:nth-child(3) { font-weight: bold; width: 100px; }
         .ranking-table th:nth-child(4), .ranking-table td:nth-child(4) { font-weight: bold; width: 100px; }
         .ranking-table th:nth-child(n+5) { width: 75px; }
