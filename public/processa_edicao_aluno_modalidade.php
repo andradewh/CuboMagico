@@ -15,6 +15,26 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Função auxiliar de verificação caso ainda não esteja no funcs.php
+if (!function_exists('alunoTemSolvers')) {
+    function alunoTemSolvers($alunoId, $modalidadeId) {
+        global $pdo;
+        $stmt = $pdo->prepare("
+            SELECT COUNT(*) FROM alunomodalidadesolver 
+            WHERE aluno = :aluno AND modalidade = :modalidade
+            AND (
+                (solver1 != '' AND solver1 IS NOT NULL) OR 
+                (solver2 != '' AND solver2 IS NOT NULL) OR 
+                (solver3 != '' AND solver3 IS NOT NULL) OR 
+                (solver4 != '' AND solver4 IS NOT NULL) OR 
+                (solver5 != '' AND solver5 IS NOT NULL)
+            )
+        ");
+        $stmt->execute([':aluno' => $alunoId, ':modalidade' => $modalidadeId]);
+        return $stmt->fetchColumn() > 0;
+    }
+}
+
 // Busca apenas os alunos permitidos para o evento do usuário logado
 $alunosPermitidos = obterAlunos();
 $vinculosEnviados = $_POST['aluno_modalidade'] ?? [];
@@ -26,13 +46,30 @@ if (!is_array($vinculosEnviados)) {
 try {
     $pdo->beginTransaction();
 
-    // Percorre todos os alunos visíveis no evento atual (inclusive os que ficaram sem nenhuma caixa marcada)
+    // Percorre todos os alunos visíveis no evento atual
     foreach ($alunosPermitidos as $aluno) {
         $alunoId = (int)$aluno['id'];
         $modalidadesSelecionadas = isset($vinculosEnviados[$alunoId]) && is_array($vinculosEnviados[$alunoId])
             ? $vinculosEnviados[$alunoId]
             : [];
 
+        // Obtém os vínculos que o aluno já possuía antes de salvar
+        $vinculosAtuais = obterVinculosExistentes($alunoId);
+
+        // Validação de segurança: Verifica se tentou desvincular alguma modalidade que possui solvers
+        foreach ($vinculosAtuais as $modalidadeId) {
+            // Se estava vinculado antes, mas NÃO foi enviado agora (ou seja, foi desmarcado)
+            if (!isset($modalidadesSelecionadas[$modalidadeId])) {
+                if (alunoTemSolvers($alunoId, $modalidadeId)) {
+                    // Cancela tudo e redireciona com erro específico
+                    $pdo->rollBack();
+                    header('Location: edicao_alunos_modalidades.php?erro=possui_solvers');
+                    exit;
+                }
+            }
+        }
+
+        // Se passou na validação, prossegue com a atualização normal dos vínculos
         inserirVinculoAlunoModalidade($alunoId, $modalidadesSelecionadas);
     }
 

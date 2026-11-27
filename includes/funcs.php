@@ -242,4 +242,21 @@ function validarFormatoTempo($tempo) {
     $padrao = "/^\d{2}:\d{2}\.\d{2}$/";
     return preg_match($padrao, $tempo) === 1;
 }
+
+function alunoTemSolvers($alunoId, $modalidadeId) {
+    global $pdo;
+    $stmt = $pdo->prepare("
+        SELECT COUNT(*) FROM alunomodalidadesolver 
+        WHERE aluno = :aluno AND modalidade = :modalidade
+        AND (
+            (solver1 != '' AND solver1 IS NOT NULL) OR 
+            (solver2 != '' AND solver2 IS NOT NULL) OR 
+            (solver3 != '' AND solver3 IS NOT NULL) OR 
+            (solver4 != '' AND solver4 IS NOT NULL) OR 
+            (solver5 != '' AND solver5 IS NOT NULL)
+        )
+    ");
+    $stmt->execute([':aluno' => $alunoId, ':modalidade' => $modalidadeId]);
+    return $stmt->fetchColumn() > 0;
+}
 ?>

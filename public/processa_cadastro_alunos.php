@@ -1,7 +1,12 @@
 <?php
-
 session_start();
 // ARQUIVO: processa_cadastro_alunos.php
+
+// 1. Primeiro inclua a conexão com o banco de dados (geralmente necessária dentro das funções)
+require_once '../includes/db_connection.php';
+
+// 2. Depois inclua o arquivo de funções onde 'obterNomeDoBancoDeDados' está declarada
+include_once '../includes/funcs.php';
 
 if (isset($_SESSION['usuario'])) {
     // O usuário está autenticado
@@ -11,9 +16,6 @@ if (isset($_SESSION['usuario'])) {
     header('Location: login.php');
     exit;
 }
-
-// Inclua o arquivo de conexão com o banco de dados
-require_once '../includes/db_connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = $_POST['nome'];

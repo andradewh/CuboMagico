@@ -11,7 +11,9 @@ if (session_status() == PHP_SESSION_NONE) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cubo Mágico</title>
+    <title>Smart Cubing</title>
+
+    <link rel="icon" type="image/png" href="/cubo/CuboMagico/assets/img/cube.png">
     
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     
